@@ -1,0 +1,12 @@
+======================================================================
+LOG DE RASTREABILIDADE DA CARGA - DADOS TSE 2024 (PERNAMBUCO)
+Data/Hora da Execução: 2026-09-13 00:25:09
+Destino: C:\Users\Pedro\PycharmProjects\Projeto_FBD2026-1\data\staging
+======================================================================
+
+ORIGEM             | ARQUIVO                                  | TAMANHO      | STATUS
+------------------------------------------------------------------------------------------
+consulta_cand      | leiame.pdf                               | 203.42 KB    | Extraído com sucesso
+consulta_cand      | consulta_cand_2024_PE.csv                | 8301.84 KB   | Extraído com sucesso
+bem_candidato      | bem_candidato_2024_PE.csv                | 4165.34 KB   | Extraído com sucesso
+bem_candidato      | leiame.pdf                               | 180.59 KB    | Extraído com sucesso

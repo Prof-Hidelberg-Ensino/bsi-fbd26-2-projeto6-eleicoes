@@ -1,12 +1,20 @@
-======================================================================
-LOG DE RASTREABILIDADE DA CARGA - DADOS TSE 2024 (PERNAMBUCO)
-Data/Hora da Execução: 2026-09-13 00:25:09
-Destino: C:\Users\Pedro\PycharmProjects\Projeto_FBD2026-1\data\staging
-======================================================================
+================================================================================
+LOG DE RASTREABILIDADE DA EXTRAÇÃO (DADOS BRUTOS - TSE 2024 / PE)
+Data e Hora da Execução: 2026-09-14 12:17:02
+Destino da Staging: C:\Users\Pedro\PycharmProjects\Projeto_FBD2026-2\data\staging
+================================================================================
 
-ORIGEM             | ARQUIVO                                  | TAMANHO      | STATUS
-------------------------------------------------------------------------------------------
-consulta_cand      | leiame.pdf                               | 203.42 KB    | Extraído com sucesso
-consulta_cand      | consulta_cand_2024_PE.csv                | 8301.84 KB   | Extraído com sucesso
-bem_candidato      | bem_candidato_2024_PE.csv                | 4165.34 KB   | Extraído com sucesso
-bem_candidato      | leiame.pdf                               | 180.59 KB    | Extraído com sucesso
+ORIGEM                 | ARQUIVO                                       | TAMANHO      | STATUS
+-----------------------------------------------------------------------------------------------
+consulta_cand          | leiame.pdf                                    | 203.42 KB    | Extraído na íntegra (raw)
+consulta_cand          | consulta_cand_2024_PE.csv                     | 8301.84 KB   | Extraído na íntegra (raw)
+bem_candidato          | bem_candidato_2024_PE.csv                     | 4165.34 KB   | Extraído na íntegra (raw)
+bem_candidato          | leiame.pdf                                    | 180.59 KB    | Extraído na íntegra (raw)
+receitas_candidatos    | despesas_contratadas_candidatos_2024_PE.csv   | 86704.18 KB  | Extraído na íntegra (raw)
+receitas_candidatos    | despesas_pagas_candidatos_2024_PE.csv         | 41411.22 KB  | Extraído na íntegra (raw)
+receitas_candidatos    | receitas_candidatos_doador_originario_2024_PE.csv | 3404.24 KB   | Extraído na íntegra (raw)
+receitas_candidatos    | receitas_candidatos_2024_PE.csv               | 30816.51 KB  | Extraído na íntegra (raw)
+receitas_candidatos    | leiame_despesas-contratadas-candidatos.pdf    | 216.77 KB    | Extraído na íntegra (raw)
+receitas_candidatos    | leiame_despesas-pagas-candidatos.pdf          | 213.33 KB    | Extraído na íntegra (raw)
+receitas_candidatos    | leiame_receitas-candidatos.pdf                | 214.33 KB    | Extraído na íntegra (raw)
+receitas_candidatos    | leiame_receitas-candidatos-doador-originario.pdf | 188.27 KB    | Extraído na íntegra (raw)

@@ -1,1 +1,1 @@
-pasta SOL 
+pasta SQL

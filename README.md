@@ -63,7 +63,7 @@ Os arquivos originais foram obtidos do portal de Dados Abertos do TSE e do Siste
 
 ### 3.1 Modelo Conceitual Atualizado (DER)
 
-![Modelo Conceitual](docs/modelo_conceitual_atualizado_grupo_6.png)
+![Modelo Conceitual](Projeto_FBD2026-2/docs/modelo_conceitual_atualizado_grupo_6.png)
 
 **Principais Refinamentos no Modelo:**
 * **Inclusão de `ELEICAO`:** Isola código da eleição, turno, tipo de pleito e data de votação, eliminando redundância nos registros de candidatura.
@@ -73,7 +73,7 @@ Os arquivos originais foram obtidos do portal de Dados Abertos do TSE e do Siste
 
 ### 3.2 Modelo Lógico Relacional e Conformidade com a 3FN
 
-![Modelo Lógico Relacional](docs/modelo_logico_grupo_6.jpeg)
+![Modelo Lógico Relacional](Projeto_FBD2026-2/docs/modelo_logico_grupo_6.jpeg)
 
 O esquema lógico atende integralmente às três primeiras formas normais:
 * **1ª Forma Normal (1FN):** Todos os atributos são atômicos, sem grupos repetitivos ou colunas multivaloradas.
@@ -298,7 +298,7 @@ GROUP BY ds_cargo
 ORDER BY patrimonio_medio DESC;
 ```
 
-![Patrimônio Médio por Cargo](docs/01_patrimonio_medio_cargo.jpg)
+![Patrimônio Médio por Cargo](Projeto_FBD2026-2/docs/01_patrimonio_medio_cargo.jpg)
 
 ---
 
@@ -334,7 +334,7 @@ GROUP BY ds_cargo, perfil_candidatura
 ORDER BY ds_cargo, patrimonio_medio DESC;
 ```
 
-![Reeleição vs Novos Candidatos](docs/02_reeleicao_vs_novos.jpg)
+![Reeleição vs Novos Candidatos](Projeto_FBD2026-2/docs/02_reeleicao_vs_novos.jpg)
 
 ---
 
@@ -353,7 +353,7 @@ GROUP BY ds_origem_receita
 ORDER BY total_arrecadado DESC;
 ```
 
-![Receita por Origem](docs/03_receita_por_origem.jpg)
+![Receita por Origem](Projeto_FBD2026-2/docs/03_receita_por_origem.jpg)
 
 ---
 
@@ -389,4 +389,216 @@ classificacao AS (
             WHEN p.patrimonio_total = 0 THEN '1. Sem bens declarados (R$ 0)'
             WHEN p.patrimonio_total <= 100000 THEN '2. Até R$ 100 mil'
             WHEN p.patrimonio_total <= 500000 THEN '3. De R$ 100 mil a R$ 500 mil'
-            WHEN p.patrimonio_total <= 1000000 THEN '4. De R$ 500 m
+            WHEN p.patrimonio_total <= 1000000 THEN '4. De R$ 500 mil a R$ 1 milhão'
+            ELSE '5. Acima de R$ 1 milhão'
+        END AS faixa_patrimonial
+    FROM patrimonio_candidato p
+    LEFT JOIN verba_partidaria_candidato v ON p.sq_candidato = v.sq_candidato
+)
+SELECT
+    faixa_patrimonial,
+    COUNT(sq_candidato) AS qtd_candidatos,
+    ROUND(AVG(patrimonio_total), 2) AS patrimonio_medio_faixa,
+    SUM(verba_recebida) AS total_verba_repassada,
+    ROUND(AVG(verba_recebida), 2) AS media_verba_por_candidato
+FROM classificacao
+GROUP BY faixa_patrimonial
+ORDER BY faixa_patrimonial;
+```
+
+![Repasse Partidário por Patrimônio](Projeto_FBD2026-2/docs/04_repasse_partidario_patrimonio.jpg)
+
+---
+
+### 6.5 Perfil dos Bens Declarados por Cargo (`vw_perfil_bens_por_cargo`)
+* **Resultado:** O perfil patrimonial varia conforme o cargo: entre **Vereadores**, **Veículos automotores (27,93%)** e **Casas (26,22%)** representam mais da metade do valor declarado; entre **Prefeitos**, há maior diversificação com peso relevante de **Outros Bens e Direitos**, **Terrenos** e **Participações Societárias**; entre **Vice-Prefeitos**, destacam-se **Fundos e Aplicações Financeiras**.
+
+```sql
+CREATE OR REPLACE VIEW vw_perfil_bens_por_cargo AS
+SELECT
+    c.ds_cargo AS cargo,
+    b.ds_tipo_bem_candidato AS categoria_bem,
+    COUNT(*) AS qtd_bens,
+    SUM(b.vr_bem_candidato) AS valor_total_categoria,
+    ROUND(AVG(b.vr_bem_candidato), 2) AS valor_medio_bem,
+    ROUND(
+        (SUM(b.vr_bem_candidato) * 100.0) /
+        SUM(SUM(b.vr_bem_candidato)) OVER (PARTITION BY c.ds_cargo),
+        2
+    ) AS percentual_no_cargo
+FROM candidato c
+JOIN bem_candidato b ON c.sq_candidato = b.sq_candidato
+GROUP BY c.ds_cargo, b.ds_tipo_bem_candidato
+ORDER BY c.ds_cargo, valor_total_categoria DESC;
+```
+
+![Perfil dos Bens por Cargo](Projeto_FBD2026-2/docs/05_perfil_bens_cargo.jpg)
+
+---
+
+### 6.6 Eleitos com Patrimônio Acima da Média do Cargo (`vw_eleitos_acima_media_patrimonio`)
+* **Resultado:** Identifica todos os candidatos eleitos (por maioria, quociente partidário ou média) cujo patrimônio declarado supera a média estadual de sua respectiva disputa (838 Vereadores, 52 Prefeitos e 40 Vice-Prefeitos).
+
+```sql
+CREATE OR REPLACE VIEW vw_eleitos_acima_media_patrimonio AS
+WITH patrimonio_candidato AS (
+    SELECT
+        c.sq_candidato,
+        c.nm_urna_candidato,
+        c.ds_cargo,
+        c.ds_sit_tot_turno,
+        p.sg_partido,
+        m.nm_ue AS municipio,
+        COALESCE(SUM(b.vr_bem_candidato), 0) AS patrimonio_total
+    FROM candidato c
+    JOIN partido p ON c.nr_partido = p.nr_partido
+    JOIN municipio m ON c.sg_ue = m.sg_ue
+    LEFT JOIN bem_candidato b ON c.sq_candidato = b.sq_candidato
+    GROUP BY c.sq_candidato, c.nm_urna_candidato, c.ds_cargo, c.ds_sit_tot_turno, p.sg_partido, m.nm_ue
+),
+media_por_cargo AS (
+    SELECT
+        ds_cargo,
+        ROUND(AVG(patrimonio_total), 2) AS media_cargo
+    FROM patrimonio_candidato
+    GROUP BY ds_cargo
+)
+SELECT
+    pc.nm_urna_candidato,
+    pc.ds_cargo,
+    pc.sg_partido,
+    pc.municipio,
+    pc.ds_sit_tot_turno AS status_eleicao,
+    pc.patrimonio_total,
+    mc.media_cargo AS media_patrimonio_cargo
+FROM patrimonio_candidato pc
+JOIN media_por_cargo mc ON pc.ds_cargo = mc.ds_cargo
+WHERE pc.ds_sit_tot_turno ILIKE 'ELEITO%'
+  AND pc.patrimonio_total > mc.media_cargo
+ORDER BY pc.ds_cargo, pc.patrimonio_total DESC;
+```
+
+![Eleitos com Patrimônio Acima da Média](Projeto_FBD2026-2/docs/06_eleitos_acima_media.jpg)
+
+---
+
+### 6.7 Tipo de Bem Mais Frequente por Cargo (`vw_tipo_bem_mais_frequente_cargo`)
+* **Resultado:** Em número de registros declarados, **Veículo automotor terrestre** lidera entre **Vereadores** (5.349 ocorrências) e **Vice-Prefeitos** (346 ocorrências), enquanto **Terreno** é o item mais recorrente nas declarações de **Prefeitos** (555 ocorrências).
+
+```sql
+CREATE OR REPLACE VIEW vw_tipo_bem_mais_frequente_cargo AS
+WITH ranking_bens AS (
+    SELECT
+        c.ds_cargo AS cargo,
+        b.ds_tipo_bem_candidato AS tipo_bem,
+        COUNT(*) AS quantidade,
+        SUM(b.vr_bem_candidato) AS valor_total_categoria,
+        RANK() OVER (PARTITION BY c.ds_cargo ORDER BY COUNT(*) DESC) AS posicao
+    FROM bem_candidato b
+    JOIN candidato c ON b.sq_candidato = c.sq_candidato
+    GROUP BY c.ds_cargo, b.ds_tipo_bem_candidato
+)
+SELECT
+    cargo,
+    tipo_bem AS bem_mais_frequente,
+    quantidade,
+    valor_total_categoria
+FROM ranking_bens
+WHERE posicao = 1
+ORDER BY quantidade DESC;
+```
+
+![Tipo de Bem Mais Frequente por Cargo](Projeto_FBD2026-2/docs/07_tipo_bem_frequente.jpg)
+
+---
+
+### 6.8 Ranking de Patrimônio Total por Candidato (`vw_patrimonio_total_candidato`)
+* **Resultado:** Consolida o patrimônio individual dos 16.065 candidatos, evidenciando a forte concentração no topo da pirâmide (liderada por Nen Cavalcanti com R$ 80,0 milhões e Pedrinho Barbosa com R$ 45,0 milhões, ambos em Vertentes, seguidos por Zé Almeida com R$ 34,25 milhões em São Bento do Una).
+
+```sql
+CREATE OR REPLACE VIEW vw_patrimonio_total_candidato AS
+SELECT
+    c.sq_candidato,
+    c.nm_urna_candidato,
+    c.ds_cargo,
+    m.nm_ue AS municipio,
+    COALESCE(SUM(b.vr_bem_candidato), 0) AS patrimonio_total
+FROM candidato c
+JOIN municipio m ON c.sg_ue = m.sg_ue
+LEFT JOIN bem_candidato b ON c.sq_candidato = b.sq_candidato
+GROUP BY c.sq_candidato, c.nm_urna_candidato, c.ds_cargo, m.nm_ue
+ORDER BY patrimonio_total DESC;
+```
+
+![Top 10 Maiores Patrimônios](Projeto_FBD2026-2/docs/08_top10_maiores_bens.jpg)
+
+---
+
+### 6.9 Candidatos sem Bens Declarados e Taxa de Sucesso Eleitoral (`vw_candidatos_sem_bens`)
+* **Resultado:** Exatamente **9.379 candidatos** (**58,38%** do universo analisado em Pernambuco) não declararam bens, e apenas **9,51%** deles foram eleitos comparação geral, candidatos **com bens declarados** alcançam uma taxa de eleição superior a **24%** — mais que o dobro do índice registrado por quem não possui patrimônio declarado.
+
+```sql
+CREATE OR REPLACE VIEW vw_candidatos_sem_bens AS
+SELECT
+    c.sq_candidato,
+    c.nm_urna_candidato,
+    c.ds_cargo,
+    p.sg_partido,
+    m.nm_ue AS municipio,
+    c.ds_sit_tot_turno AS status_eleicao
+FROM candidato c
+JOIN partido p ON c.nr_partido = p.nr_partido
+JOIN municipio m ON c.sg_ue = m.sg_ue
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM bem_candidato b
+    WHERE b.sq_candidato = c.sq_candidato
+)
+ORDER BY m.nm_ue, c.nm_urna_candidato;
+
+WITH status_patrimonial AS (
+    SELECT
+        c.sq_candidato,
+        c.ds_sit_tot_turno,
+        CASE
+            WHEN EXISTS (
+                SELECT 1
+                FROM bem_candidato b
+                WHERE b.sq_candidato = c.sq_candidato
+            ) THEN 'Com Bens Declarados'
+            ELSE 'Sem Bens Declarados'
+        END AS perfil_patrimonial
+    FROM candidato c
+)
+SELECT
+    perfil_patrimonial,
+    COUNT(*) AS total_candidatos,
+    COUNT(*) FILTER (WHERE ds_sit_tot_turno ILIKE 'ELEITO%') AS qtd_eleitos,
+    ROUND((COUNT(*) FILTER (WHERE ds_sit_tot_turno ILIKE 'ELEITO%') * 100.0) / COUNT(*), 2) AS pct_eleitos,
+    COUNT(*) FILTER (WHERE ds_sit_tot_turno NOT ILIKE 'ELEITO%' OR ds_sit_tot_turno IS NULL) AS qtd_nao_eleitos,
+    ROUND((COUNT(*) FILTER (WHERE ds_sit_tot_turno NOT ILIKE 'ELEITO%' OR ds_sit_tot_turno IS NULL) * 100.0) / COUNT(*), 2) AS pct_nao_eleitos
+FROM status_patrimonial
+GROUP BY perfil_patrimonial
+ORDER BY pct_eleitos DESC;
+```
+
+![Candidatos sem Bens Declarados](Projeto_FBD2026-2/docs/09_candidatos_sem_bens.jpg)
+
+![Comparação de Eleitos Com e Sem Bens](Projeto_FBD2026-2/docs/10_comparacao_eleitos_patrimonio.jpg)
+
+---
+
+## 7. Governança da Equipe e Documentação 
+
+### 7.1 Divisão Consolidada de Responsabilidades
+| Integrante | Contribuições ao Longo das Fases 01, 02 e 03                                                                                                      |
+| :--- |:--------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Pedro Murilo** | Pipeline de ingestão/ETL em Python, implementação DDL/Views no PostgreSQL e dashboard no Metabase.                                                |
+| **Vinicius Rafael** | Análise exploratória inicial, diagnóstico de qualidade referencial, Dicionário de `PARTIDO` e documentação das fases.                             |
+| **Ingryd Rayla** | Dicionários iniciais e de `MUNICIPIO`, modelagem do DER no brModelo, organização documental e edição do vídeo de apresentação da equipe.          |
+| **Caio Fernando** | Comparação de subtemas, formulação das perguntas analíticas e Dicionário Conceitual de `RECEITA`.                                                 |
+| **Lucas Teixeira** | Dicionário Conceitual de `BEM_CANDIDATO` e diagramação das apresentações de slides (`docs/`).                                                     |
+
+### 7.2 Artefatos de Apresentação e Reuniões
+* **Apresentações em PDF e Links:** Disponíveis em `docs/Diga lá meu candidato!.pdf`, `docs/Fase 02 Diga lá meu candidato!.pdf` e `docs/link_drive_apresentacao.md`.
+* **Histórico de Reuniões:** A equipe realizou encontros síncronos em todas as etapas para definição do recorte econômico (Fase 01), revisão de cardinalidades e entidades fracas (Fase 02) e validação do modelo lógico 3FN, scripts SQL e gráficos do Metabase (Fase Final).

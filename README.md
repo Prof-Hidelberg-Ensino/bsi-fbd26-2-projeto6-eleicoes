@@ -600,5 +600,5 @@ ORDER BY pct_eleitos DESC;
 | **Lucas Teixeira** | Dicionário Conceitual de `BEM_CANDIDATO` e diagramação das apresentações de slides (`docs/`).                                                     |
 
 ### 7.2 Artefatos de Apresentação e Reuniões
-* **Apresentações em PDF e Links:** Disponíveis em `docs/Diga lá meu candidato!.pdf`, `docs/Fase 02 Diga lá meu candidato!.pdf` e `docs/link_drive_apresentacao.md`.
+* **Apresentações em PDF e Links:** Disponíveis em `docs/Diga lá meu candidato!.pdf`, `docs/Fase 02 Diga lá meu candidato!.pdf`, `docs/Fase Final Diga lá meu candidato.pdf` e `docs/link_drive_apresentacao.md`.
 * **Histórico de Reuniões:** A equipe realizou encontros síncronos em todas as etapas para definição do recorte econômico (Fase 01), revisão de cardinalidades e entidades fracas (Fase 02) e validação do modelo lógico 3FN, scripts SQL e gráficos do Metabase (Fase Final).

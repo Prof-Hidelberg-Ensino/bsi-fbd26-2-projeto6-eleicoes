@@ -1,4 +1,3 @@
-<!-- Revisar campos [PENDÊNCIA] antes de publicar. Base: README público anterior e modelo docente. -->
 <div align="center">
 
 # Diga lá meu candidato!
@@ -7,7 +6,6 @@
 
 ![Projeto](https://img.shields.io/badge/Projeto-Acadêmico-2563eb?style=flat-square)
 ![Semestre](https://img.shields.io/badge/Semestre-2026.2-64748b?style=flat-square)
-![Status](https://img.shields.io/badge/Status-A_validar-orange?style=flat-square)
 
 **Fundamentos de Bancos de Dados — FBD · Equipe 06**  
 Bacharelado em Sistemas de Informação — UFRPE/UAST  
@@ -51,7 +49,7 @@ Indicadores documentados pela equipe no README anterior (não auditados independ
 
 | Fonte / responsável | Cobertura | Acesso | Condições |
 |---|---|---|---|
-| Tribunal Superior Eleitoral / microdados eleitorais | Pernambuco, eleições municipais de 2024. | [Portal oficial](https://dadosabertos.tse.jus.br/) | [PENDÊNCIA: condições específicas e data de extração] |
+| Tribunal Superior Eleitoral / microdados eleitorais | Pernambuco, eleições municipais de 2024. | [Portal oficial](https://dadosabertos.tse.jus.br/) | NI |
 
 > [!IMPORTANT]
 > Os dados utilizados estão sujeitos às condições de uso e distribuição estabelecidas pelas fontes originais.
@@ -76,12 +74,10 @@ Indicadores documentados pela equipe no README anterior (não auditados independ
 | Slides etapa 1 | [PDF](docs/apresentacoes/Diga%20l%C3%A1%20meu%20candidato%21.pdf) |
 | Slides etapa 2 | [PDF](docs/apresentacoes/Fase%2002%20Diga%20l%C3%A1%20meu%20candidato%21.pdf) |
 | Slides finais | [PDF](docs/apresentacoes/Fase%20Final%20Diga%20l%C3%A1%20meu%20candidato.pdf) |
-| Links de apresentação (caminho a confirmar) | [Markdown](docs/apresentacoes/link_drive_apresentacao.md) |
-| Outros slides / vídeo da etapa 2 (se não listado acima) | [PENDÊNCIA: conferir com a equipe] |
+| Links de apresentação | [Markdown](docs/apresentacoes/link_drive_apresentacao.md) |
 
 ## Estrutura do repositório
 
-<!-- Estrutura observada ou declarada no README anterior; confirmar itens pendentes. -->
 
 ```text
 .
@@ -111,7 +107,7 @@ cd bsi-fbd26-2-projeto6-eleicoes
 ```
 
 
-Pré-requisitos: PostgreSQL, Python, Pandas, NumPy e Metabase. Restaurar `data/dump/dump_eleicoes_2024_pe_atualizado.sql` (ex.: `psql -U postgres -d db_eleicoes_2024 -f data/dump/dump_eleicoes_2024_pe_atualizado.sql`; comando não testado) e consultar as views. [PENDÊNCIA: caminhos e comandos testados].
+Pré-requisitos: PostgreSQL, Python, Pandas, NumPy e Metabase. Restaurar `data/dump/dump_eleicoes_2024_pe_atualizado.sql` (ex.: `psql -U postgres -d db_eleicoes_2024 -f data/dump/dump_eleicoes_2024_pe_atualizado.sql`; comando não testado) e consultar as views.
 
 > [!TIP]
 > Consulte os materiais técnicos para detalhes de carga e configuração. Não utilize credenciais reais em arquivos versionados.
@@ -122,16 +118,15 @@ Diferenças entre médias não comprovam correlação estatística. Associaçõe
 
 ## Equipe
 
-<!-- Avatares opcionais: confirmar concordância; preencher perfis e nomes sem inventar. -->
 <table>
   <tr>
-    <td align="center" width="180"><strong>Caio Fernando</strong><br><sub>Perguntas analíticas e receitas</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
-    <td align="center" width="180"><strong>Ingryd Rayla</strong><br><sub>DER, documentação e vídeo</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
-    <td align="center" width="180"><strong>Lucas Teixeira</strong><br><sub>Dicionário de bens e slides</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><a href="https://github.com/caioFeernando"><img src="https://github.com/caioFeernando.png?size=120" width="90" alt="Foto de Caio Fernando"></a><br><strong>Caio Fernando</strong><br><sub>Perguntas analíticas e receitas</sub><br><a href="https://github.com/caioFeernando">GitHub</a></td>
+    <td align="center" width="180"><a href="https://github.com/ingrydrayla"><img src="https://github.com/ingrydrayla.png?size=120" width="90" alt="Foto de Ingryd Rayla"></a><br><strong>Ingryd Rayla</strong><br><sub>DER, documentação e vídeo</sub><br><a href="https://github.com/ingrydrayla">GitHub</a> · <a href="https://www.linkedin.com/in/ingryd-rayla-503619348/">LinkedIn</a></td>
+    <td align="center" width="180"><a href="https://github.com/lucasfilho-uast"><img src="https://github.com/lucasfilho-uast.png?size=120" width="90" alt="Foto de Lucas Teixeira"></a><br><strong>Lucas Teixeira</strong><br><sub>Dicionário de bens e slides</sub><br><a href="https://github.com/lucasfilho-uast">GitHub</a></td>
   </tr>
   <tr>
-    <td align="center" width="180"><strong>Pedro Murilo</strong><br><sub>ETL, SQL e painel</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
-    <td align="center" width="180"><strong>Vinicius Rafael</strong><br><sub>Qualidade de dados e documentação</sub><br>[PENDÊNCIA: GitHub] · [PENDÊNCIA: LinkedIn]</td>
+    <td align="center" width="180"><a href="https://github.com/murilopd18"><img src="https://github.com/murilopd18.png?size=120" width="90" alt="Foto de Pedro Murilo"></a><br><strong>Pedro Murilo</strong><br><sub>ETL, SQL e painel</sub><br><a href="https://github.com/murilopd18">GitHub</a> · <a href="https://www.linkedin.com/in/pedro-feitosa-37193b454/">LinkedIn</a></td>
+    <td align="center" width="180"><a href="https://github.com/ViniciusRafael-code"><img src="https://github.com/ViniciusRafael-code.png?size=120" width="90" alt="Foto de Vinicius Queiroz"></a><br><strong>Vinicius Queiroz</strong><br><sub>Qualidade de dados e documentação</sub><br><a href="https://github.com/ViniciusRafael-code">GitHub</a> · <a href="https://www.linkedin.com/in/vin%C3%ADcius-queiroz-581b05454/">LinkedIn</a></td>
   </tr>
 </table>
 
@@ -146,7 +141,7 @@ Todos os itens deste repositório — código-fonte, scripts, dados tratados, re
 
 ## Como citar
 
-Caio Fernando; Ingryd Rayla; Lucas Teixeira; Pedro Murilo; Vinicius Rafael. **Diga lá meu candidato!**. Projeto acadêmico de Fundamentos de Bancos de Dados, sob orientação do Prof. Hidelberg O. Albuquerque. UFRPE/UAST, 2026. [PENDÊNCIA: conferir nomes completos].
+Caio Fernando; Ingryd Rayla; Lucas Teixeira; Pedro Murilo; Vinicius Queiroz. **Diga lá meu candidato!**. Projeto acadêmico de Fundamentos de Bancos de Dados, sob orientação do Prof. Hidelberg O. Albuquerque. UFRPE/UAST, 2026.
 
 ---
 <div align="center">

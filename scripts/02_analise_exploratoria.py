@@ -24,11 +24,11 @@ import os
 import glob
 import pandas as pd
 
-# Resolução de diretórios: detecta se está rodando da raiz ou de dentro de scripts/
+# Resolução de diretórios: detecta se está rodando da raiz ou de dentro de scripts/  # [ALTERADO 2026-12 reorganização: scripts/ agora fica na raiz; BASE_DIR = raiz do repositório]
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(SCRIPT_DIR) if os.path.basename(SCRIPT_DIR) == "scripts" else SCRIPT_DIR
 STAGING_DIR = os.path.join(BASE_DIR, "data", "staging")
-DOCS_DIR = os.path.join(BASE_DIR, "docs")
+DOCS_DIR = os.path.join(BASE_DIR, "docs", "modelagem")  # [ALTERADO 2026-12 reorganização: era "docs"; dicionários gerados passam a ficar em docs/modelagem]
 
 SENTINELAS = [
     "#NULO#", "#NE#", "NÃO INFORMADO", "NAO INFORMADO",

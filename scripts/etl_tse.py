@@ -1,5 +1,6 @@
 import pandas as pd
 import os
+# [ALTERADO 2026-12 reorganização: BASE_DIR abaixo é caminho absoluto Windows do autor (pasta data/); após a reorganização, data/ fica na raiz do repositório. Não alterado para não mudar o comportamento; ajustar localmente.]
 
 BASE_DIR = r"C:\Users\Pedro\PycharmProjects\Projeto_FBD2026-2\data"
 STAGING_DIR = os.path.join(BASE_DIR, "staging")
